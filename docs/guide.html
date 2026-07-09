@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POIs and Raid Bosses — Features</title>
+<style>
+  :root{
+    --ink:#1f2d3a; --head:#22303c; --muted:#5a6b78; --faint:#6b7a86;
+    --rule:#e6ebee; --card:#c9d4dd; --steel:#3f5b6b; --zebra:#f6f8f9;
+    --box:#f5f7f9; --boxbd:#e0e6ea; --callbg:#eef3f6; --callbar:#3a6b8c;
+    --badge:#2f7d4f;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  body{
+    font-family:"Segoe UI",Helvetica,Arial,sans-serif;
+    color:var(--ink); background:#fff; line-height:1.55;
+    max-width:820px; margin:0 auto; padding:34px 30px 60px;
+    font-size:15px;
+  }
+  .card{
+    border:1px solid var(--card); border-radius:10px;
+    padding:30px 28px; text-align:center; margin-bottom:26px;
+  }
+  .card h1{
+    margin:0; font-size:40px; font-weight:800; color:var(--head);
+    letter-spacing:.3px; line-height:1.1;
+  }
+  .card .subtitle{ font-style:italic; color:var(--muted); font-size:17px; margin:10px 0 0; }
+  .card .meta{ font-size:13.5px; color:var(--faint); margin:14px 0 0; }
+  .card .meta b{ color:var(--head); }
+  .badge{
+    display:inline-block; margin-top:14px; background:var(--badge); color:#fff;
+    font-size:11.5px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase;
+    padding:6px 15px; border-radius:20px;
+  }
+  h2{
+    font-size:22px; color:var(--head); border-bottom:2px solid var(--head);
+    padding-bottom:6px; margin:36px 0 14px;
+  }
+  h3{ font-size:16px; color:var(--head); margin:24px 0 6px; }
+  p{ margin:10px 0; }
+  .callout{
+    background:var(--callbg); border-left:4px solid var(--callbar);
+    padding:13px 18px; border-radius:4px; margin:18px 0;
+  }
+  .recipe{
+    display:inline-block; font-family:"Consolas","Courier New",monospace;
+    background:var(--box); border:1px solid var(--boxbd); border-radius:5px;
+    padding:12px 18px; line-height:1.65; letter-spacing:5px; font-size:15px;
+    white-space:pre;
+  }
+  .legend{ font-size:13px; color:var(--faint); margin:4px 0 0; }
+  table{ width:100%; border-collapse:collapse; font-size:14px; margin:10px 0 20px; }
+  thead th{
+    background:var(--steel); color:#fff; text-align:left; padding:8px 12px;
+    font-weight:600; font-size:13.5px;
+  }
+  tbody td{ padding:8px 12px; border-bottom:1px solid var(--rule); vertical-align:top; }
+  tbody tr:nth-child(even){ background:var(--zebra); }
+  td .def{ color:var(--faint); }
+  code{
+    background:#eef1f3; padding:1px 5px; border-radius:3px;
+    font-family:"Consolas","Courier New",monospace; font-size:90%;
+  }
+  ul{ margin:10px 0; padding-left:22px; }
+  li{ margin:5px 0; }
+  .footer{
+    text-align:center; color:#9aa7b0; font-size:12px;
+    margin-top:44px; border-top:1px solid var(--rule); padding-top:16px;
+  }
+  @page{ margin:14mm; }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>POIs and Raid Bosses</h1>
+    <p class="subtitle">Admin-placed Points of Interest that trigger sacrifice-driven raids and boss fights.</p>
+    <p class="meta">NeoForge &amp; Forge &nbsp;|&nbsp; Minecraft 1.21.1 &nbsp;|&nbsp; modid <b>poiraids</b> &nbsp;|&nbsp; v1.1.1 &nbsp;|&nbsp; by Barunn (NewtL) &nbsp;|&nbsp; vanilla-only, no dependencies</p>
+    <span class="badge">Live on CurseForge</span>
+  </div>
+
+  <p>POIs and Raid Bosses lets a server admin bind a <b>Point of Interest</b> to any block in the world. A player walks up, right-clicks it, sacrifices a configured key item, and a timed raid or a boss fight erupts around the spot. Survive the clock, or slay the boss, and the loot drops. A third mode, GUARD, skips the sacrifice entirely: a boss and a ring of minions stand watch over the ground and roam it until someone kills the champion. Everything is data-driven through commands, so one jar can host anything from a "survive fifteen seconds" altar to a named raid boss with a Warden-style emergence and a last-hit steal rule.</p>
+
+  <p>The mod is fully server-authoritative. The client only renders a plain text screen the server tells it to open and sends button presses back; enemy counts never travel to the client, so the "hidden threat" is hidden by construction.</p>
+
+  <div class="callout"><b>Enemy numbers are deliberately secret.</b> The player who triggers a raid sees a challenge, a sacrifice cost, and a threat level of UNKNOWN, then has to keep themselves alive and inside the radius while waves respawn. The party's whole job is to protect the triggerer, because the raid fails the instant that player dies, logs off, or leaves the area.</div>
+
+  <h2>Supported Versions</h2>
+  <table>
+    <thead><tr><th>Loader</th><th>Minecraft</th><th>Mod version</th><th>Folder</th></tr></thead>
+    <tbody>
+      <tr><td>NeoForge</td><td>1.21.1</td><td>1.1.1</td><td><code>/</code> (primary)</td></tr>
+      <tr><td>Forge</td><td>1.21.1</td><td>1.1.1</td><td><code>POIRaidBosses</code> (variant)</td></tr>
+    </tbody>
+  </table>
+  <p>The two loaders are incompatible: ship the NeoForge jar to a NeoForge instance and the Forge jar to a Forge instance. Both build from the same logic; only the loader glue (events, config binding, networking, entrypoint) differs. Vanilla-only, no required dependencies.</p>
+
+  <h2>Interaction</h2>
+  <p>The mod ships no keybinds. All player interaction happens through the world and one screen.</p>
+  <table>
+    <thead><tr><th>Action</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>Open a POI</td><td>Right-click the bound block (main hand)</td></tr>
+      <tr><td>Start the challenge</td><td>Press <b>Start Challenge</b> (greyed out unless you hold the sacrifice item)</td></tr>
+      <tr><td>Pick a reward</td><td>In ONE reward mode, select which reward before starting</td></tr>
+      <tr><td>View rewards</td><td>Toggle the reward list in the screen (client-side, no packet)</td></tr>
+      <tr><td>Exit</td><td>Close the screen</td></tr>
+      <tr><td>GUARD POIs</td><td>Right-clicking shows info only; the guardians auto-spawn, there is no manual start</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Mechanics</h2>
+
+  <h3>Points of Interest</h3>
+  <p>An admin binds a POI to a block with <code>/poi create &lt;name&gt;</code> while looking at it. The POI stores its position, dimension, spawn radius, timing, sacrifice item, reward table, enemy pool, and mode. POIs live in world save data (<code>&lt;world&gt;/data/poiraids_pois.dat</code>) as <code>SavedData</code> on the overworld, so they travel with the world and survive config edits and restarts. The bound block is indestructible: both player/tool breaking and explosion damage are cancelled on it.</p>
+
+  <h3>TIMER mode (default)</h3>
+  <p>Sacrifice the key item and a red boss bar appears showing <code>&lt;POI name&gt;  m:ss</code>, draining as the clock runs. Enemies are a live headcount: every interval the raid tops the pool back up to <code>enemies</code>, so the same threat keeps coming back. Win by having the triggerer stay alive and in radius until the timer hits zero. Rewards go to that player's inventory; overflow pops out of the POI block.</p>
+
+  <h3>BOSS mode</h3>
+  <p>Sacrifice starts a pre-spawn countdown on a yellow bar (default label "Boss Spawns in:", configurable length) so others can intercept and the challenger can reposition. The boss then <b>emerges</b> Warden-style: it rises out of the ground over about 45 ticks with the Warden emerge roar and block-dig particles, invulnerable and frozen during the rise so it cannot be cheesed or suffocated. The bar turns purple and tracks the boss's HP. Killing the boss wins; there is no timer. The enemy pool becomes minions that respawn to the headcount until the boss dies (set <code>enemies 0</code> for a boss with no minions). The boss is leashed to the radius and teleports home if it strays.</p>
+
+  <h3>GUARD mode</h3>
+  <p>No sacrifice, no triggerer, no timer. Whenever the POI's chunk is loaded, a boss and a ring of minions auto-spawn around the block, roam the area, and stand watch. Slay the boss and the slayer takes the loot; the guardians then re-arm after the cooldown. The boss and minions are persistent world entities, stamped with scoreboard tags (<code>poiraids_gboss_&lt;name&gt;</code>, <code>poiraids_gminion_&lt;name&gt;</code>) so a chunk reload or server restart adopts the existing guardian rather than duplicating it. A brand-new guardian announces itself; an adopted one stays silent. Boss death is event-driven, since a vanished boss usually just means an unloaded chunk, not a kill. Right-clicking a GUARD POI shows its description only.</p>
+
+  <h3>Win, fail, and rewards</h3>
+  <ul>
+    <li><b>Fail conditions (TIMER and BOSS):</b> the triggerer dies, disconnects, or leaves the radius. Spawned enemies despawn and no reward drops, so the party must keep the triggerer alive and in-bounds.</li>
+    <li><b>Last-hit / steal rule:</b> with <code>lasthit on</code>, whoever lands the killing blow on a boss becomes the loot recipient, so a rival can steal the spoils; a non-player kill always falls back to the triggerer. In GUARD mode the slayer always takes the loot regardless of the flag.</li>
+    <li><b>Reward modes:</b> <code>all</code> hands over every reward stack; <code>one</code> gives exactly one, guaranteed (the player picks which at the panel); <code>chance</code> gambles for one, where each reward and a "miss" are equally likely, so the winner may leave with nothing.</li>
+    <li><b>Victory feedback:</b> a per-POI victory message (blank falls back to "&lt;name&gt; conquered!"), a challenge-complete sound at the POI, and a server-wide announcement on both trigger and win. With <code>announce_as_title</code> on, those show as a big on-screen title.</li>
+  </ul>
+
+  <h3>Cooldown</h3>
+  <p>Each POI enforces a per-player retrigger cooldown in real wall-clock seconds (default one day), stored in the POI's NBT so it survives restarts and downtime. In GUARD mode the same value is reused as the guardians' re-arm delay after they are slain. The cooldown is armed the moment a raid starts; changing the cooldown value wipes any outstanding timers on that POI.</p>
+
+  <h3>Three item fields</h3>
+  <ul>
+    <li><b>Sacrifice</b> (<code>sacrifice</code>): the single key item consumed from the player's hand to start a raid (default Nether Star).</li>
+    <li><b>Challenge items</b> (<code>items</code>): a display-only line shown in the UI, for flavor. There is no "produce these items" check; the win condition is purely survive or slay.</li>
+    <li><b>Rewards</b> (<code>reward</code>): the loot table paid out on a win.</li>
+  </ul>
+
+  <h2>Configuration</h2>
+  <p>File: <code>config/poiraids-common.toml</code> (server-authoritative). These are the global defaults new POIs inherit, plus admin catalogs. Per-POI values are set with <code>/poi set</code>, not here.</p>
+
+  <h3>[defaults]</h3>
+  <table>
+    <thead><tr><th>Key</th><th>Default</th><th>Range</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>duration_seconds</td><td><span class="def">15</span></td><td>1–3600</td><td>Default raid length for a fresh POI (TIMER mode)</td></tr>
+      <tr><td>interval_seconds</td><td><span class="def">3</span></td><td>1–600</td><td>Default seconds between enemy top-up waves</td></tr>
+      <tr><td>enemy_count</td><td><span class="def">8</span></td><td>0–1000</td><td>Default enemies kept alive at once (the raid respawns to this)</td></tr>
+      <tr><td>radius_horizontal</td><td><span class="def">16</span></td><td>1–256</td><td>Default horizontal spawn/leash radius</td></tr>
+      <tr><td>radius_vertical</td><td><span class="def">8</span></td><td>1–256</td><td>Default vertical spawn/leash radius</td></tr>
+      <tr><td>cooldown_seconds</td><td><span class="def">86400</span></td><td>0–31536000</td><td>Default per-player retrigger cooldown, real-world seconds (1h=3600, 1d=86400, 1w=604800)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>[raids]</h3>
+  <table>
+    <thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>announce_to_server</td><td><span class="def">true</span></td><td>Broadcast to all players when a raid is triggered and when it ends</td></tr>
+      <tr><td>announce_as_title</td><td><span class="def">true</span></td><td>If true, those announcements show as a big on-screen title; if false, plain chat</td></tr>
+      <tr><td>drop_rewards_on_death</td><td><span class="def">false</span></td><td>Intended: drop rewards even if the trigger player dies (see note)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>[catalog]</h3>
+  <table>
+    <thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>sacrifice_items</td><td><span class="def">nether_star, netherite_ingot</span></td><td>Sacrifice items admins commonly reference</td></tr>
+      <tr><td>reward_presets</td><td><span class="def">diamond_block 3, enchanted_golden_apple 1</span></td><td>Global reward presets, <code>&lt;itemId&gt; &lt;count&gt;</code> per entry</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout"><b>Advisory keys.</b> <code>drop_rewards_on_death</code>, <code>sacrifice_items</code>, and <code>reward_presets</code> are present in the config spec but are not consumed by the raid logic in this version. The live win/fail and reward behavior is driven entirely by each POI's own <code>/poi set</code> values.</div>
+
+  <h2>Commands</h2>
+  <p>Root: <code>/poi</code>, ops only (permission level 2). Item and entity arguments use vanilla Brigadier types, so admins get tab-completion and validation. Every <code>set</code> segment also accepts <code>clear</code>, which resets only that field on only the named POI.</p>
+  <table>
+    <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>/poi create &lt;name&gt;</code></td><td>Bind a new POI to the block you are looking at (within 6 blocks)</td></tr>
+      <tr><td><code>/poi delete &lt;name&gt;</code></td><td>Remove the POI and cancel any raid it is running</td></tr>
+      <tr><td><code>/poi list</code></td><td>List every POI: name, position, dimension</td></tr>
+      <tr><td><code>/poi info &lt;name&gt;</code></td><td>Dump one POI's full config to chat</td></tr>
+      <tr><td><code>/poi set &lt;name&gt; radius &lt;h&gt; &lt;v&gt;</code></td><td>Spawn/leash box around the block, in blocks</td></tr>
+      <tr><td><code>/poi set &lt;name&gt; duration &lt;seconds&gt;</code></td><td>Raid length before rewards drop (TIMER)</td></tr>
+      <tr><td><code>/poi set &lt;name&gt; interval &lt;seconds&gt;</code></td><td>Seconds between enemy top-up waves</td></tr>
+      <tr><td><code>/poi set &lt;name&gt; enemies &lt;count&gt;</code></td><td>Enemies kept alive at once (hidden from players)</td></tr>
+      <tr><td><code>/poi set &lt;name&gt; sacrifice &lt;item&gt;</code></td><td>The key item consumed to start the raid</td></tr>
+      <tr><td><code>/poi set &lt;name&gt; items &lt;item&gt;:&lt;n&gt;,...</code></td><td>Display-only challenge line shown in the UI</td></tr>
+      <tr><td><code>/poi set &lt;name&gt; reward &lt;item&gt; &lt;count&gt;</code></td><td>Add one reward stack; <code>reward clear</code> wipes the table</td></tr>
+      <tr><td><code>/poi set &lt;name&gt; enemy &lt;entityId&gt;</code></td><td>Add an enemy type to the pool; <code>enemy clear</code> empties it</td></tr>
+      <tr><td><code>/poi set &lt;name&gt; cooldown &lt;seconds&gt;</code></td><td>Per-player retrigger cooldown, real-world seconds</td></tr>
+      <tr><td><code>/poi set &lt;name&gt; message &lt;text...&gt;</code></td><td>Chat line shown when a player opens the POI</td></tr>
+      <tr><td><code>/poi set &lt;name&gt; victory &lt;text...&gt;</code></td><td>Line broadcast on a win (blank = "&lt;name&gt; conquered!")</td></tr>
+      <tr><td><code>/poi set &lt;name&gt; rewardmode &lt;all|one|chance&gt;</code></td><td>How rewards pay out</td></tr>
+      <tr><td><code>/poi set &lt;name&gt; mode &lt;timer|boss|guard&gt;</code></td><td>Win condition / behavior</td></tr>
+      <tr><td><code>/poi set &lt;name&gt; boss &lt;entityId&gt;</code></td><td>Boss mob for BOSS/GUARD mode (default <code>minecraft:ravager</code>)</td></tr>
+      <tr><td><code>/poi set &lt;name&gt; bossname &lt;text...&gt;</code></td><td>Custom boss display and boss-bar name (blank = POI name)</td></tr>
+      <tr><td><code>/poi set &lt;name&gt; bossdelay &lt;seconds&gt;</code></td><td>Countdown before the boss emerges (default 10)</td></tr>
+      <tr><td><code>/poi set &lt;name&gt; spawnmessage &lt;text...&gt;</code></td><td>Countdown bar label (default "Boss Spawns in:")</td></tr>
+      <tr><td><code>/poi set &lt;name&gt; lasthit &lt;on|off&gt;</code></td><td>If on, the killing blow takes the loot</td></tr>
+    </tbody>
+  </table>
+  <p><code>items</code> takes a comma-separated <code>item:amount</code> spec, e.g. <code>/poi set altar items minecraft:diamond:5,minecraft:emerald:2</code>. The default enemy pool always contains one zombie, so for a creeper-only raid run <code>enemy clear</code> then <code>enemy minecraft:creeper</code>.</p>
+
+  <h2>Compatibility &amp; Building</h2>
+  <p>Vanilla-only; no required or soft dependencies. Any vanilla or modded entity id works as an enemy or a boss, validated by the entity-type argument. POI blocks are made indestructible by cancelling break and explosion events.</p>
+  <p>Build with <code>./gradlew build</code>; the jar lands in <code>build/libs/</code> (<code>poiraids-neoforge-1.1.1.jar</code> for NeoForge). Requires JDK 21. The Gradle wrapper is committed; the first build downloads the loader and decompiles Minecraft, then caches it. All Rights Reserved.</p>
+
+  <p class="footer">POIs and Raid Bosses • NeoForge &amp; Forge 1.21.1 • modid poiraids • v1.1.1</p>
+
+</body>
+</html>
